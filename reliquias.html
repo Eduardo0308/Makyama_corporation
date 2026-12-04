@@ -1,287 +1,193 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Relíquias</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="robots" content="noindex">
+<title>Relíquias · Makiyama Corporation</title>
+<link rel="icon" href="img/logo-canto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>
+// bloqueio de acesso: sem login, volta para a tela de entrada
+try { if (localStorage.getItem("logado") !== "sim") window.location.replace("login.html"); } catch (e) {}
+</script>
 </head>
 
-<body class="fundo-sistema">
+<body>
 
-<script>
-if(localStorage.getItem("logado") !== "sim"){
-    window.location.href = "login.html";
-}
-</script>
-
-<header>
-    <img src="Logoreal.png" class="logo-canto">
-<h1>RELÍQUIAS</h1>
-<p>Reliquias carregadas...</p>
+<header class="topo">
+  <img src="img/logo-canto.png" class="logo-canto" alt="Makiyama Corporation" width="120" height="120">
+  <div class="topo-titulo">
+    <h1>Relíquias</h1>
+    <p class="status-sistema">Relíquias carregadas...</p>
+  </div>
+  <button class="btn btn-pequeno btn-sair" id="sair" type="button" aria-label="Sair do sistema">
+    <span aria-hidden="true">⏻</span><span class="texto-btn">Sair</span>
+  </button>
 </header>
 
-<div class="container"> <!-- 🔥 ADICIONADO -->
+<div class="container">
 
-<nav>
-<a href="index.html">中央Início</a>
-<a href="casos.html">案件Casos</a>
-<a href="registros.html">資料Registros</a>
-<a href="agentes.html">職員Agentes</a>
-<a href="reliquias.html" class="ativo">遺物Relíquias</a>
+<nav class="menu" aria-label="Menu principal">
+  <a href="index.html"><span class="kanji" lang="ja">中央</span><span class="rotulo">Início</span></a>
+  <a href="casos.html"><span class="kanji" lang="ja">案件</span><span class="rotulo">Casos</span></a>
+  <a href="registros.html"><span class="kanji" lang="ja">資料</span><span class="rotulo">Registros</span></a>
+  <a href="agentes.html"><span class="kanji" lang="ja">職員</span><span class="rotulo">Agentes</span></a>
+  <a href="reliquias.html" aria-current="page"><span class="kanji" lang="ja">遺物</span><span class="rotulo">Relíquias</span></a>
 </nav>
 
-
-<section class="layout-reliquias">
-
-<div class="bloco">
-
-<h2 class="titulo">ARQUIVO RESTRITO — STATUS DE BUSCA DAS RELÍQUIAS</h2>
-
-<p>Objetos anômalos catalogados.</p>
-
-</div>
-
-<div class="bloco">
-
-<h2 class="titulo">Relíquias</h2>
-<p>Arquivo restrito — monitoramento de artefatos.</p>
-
-<ul id="listaReliquias">
-
-<!-- 🩸 SANGUE -->
-<li class="registro">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-<span class="simbolo sangue">血</span>
- Coroa de Espinhos — <span class="status-vermelho">🔴 LOCALIZADA</span>
-</div>
-
-<div class="registro-conteudo">
-
-<div class="reliquia-topo">
-<img src="reliquia_sangue.png" class="foto-reliquia">
-</div>
-
-<p><strong>Tipo:</strong> Relíquia de Sangue</p>
-<p><strong>Local:</strong> Santa Rovina</p>
-<p><strong>Portador:</strong> Carole Suzuki</p>
-
-<p class="alerta">Observações:</p>
-<p>
-Artefato ativo. Alto nível de corrupção registrado.<br>
-A portadora demonstra sinais avançados de simbiose.
-</p>
-
-</div>
-
-</li>
-
-<!-- ⚡ ENERGIA -->
-<li class="registro">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-<span class="simbolo energia">電</span>
- Relíquia de Energia — <span class="status-preto">⚫ DESCONHECIDO</span>
-</div>
-
-<div class="registro-conteudo">
-<div class="reliquia-topo">
-<img src="reliquia_energia.png" class="foto-reliquia">
-</div>
-
-<p><strong>Local:</strong> Não identificado</p>
-<p><strong>Portador:</strong> Desconhecido</p>
-
-<p class="alerta">Observações:</p>
-<p>
-Nenhum rastro recente. Possível ocultação ativa.
-</p>
-
-</div>
-
-</li>
-
-<!-- 📖 CONHECIMENTO -->
-<li class="registro">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-<span class="simbolo conhecimento">知</span>
- Relíquia de Conhecimento — <span class="status-amarelo">🟡 ÚLTIMO REGISTRO</span>
-</div>
-
-<div class="registro-conteudo">
-<div class="reliquia-topo">
-<img src="reliquia_conhecimento.png" class="foto-reliquia">
-</div>
-
-<p><strong>Local:</strong> Tenebris</p>
-<p><strong>Portador:</strong> Desconhecido</p>
-
-<p class="alerta">Capacidade:</p>
-<p>
-Restaurar aquilo que foi perdido — uma única vez.
-</p>
-
-<div class="citacao">
-“algo é trazido de volta… mas não necessariamente sozinho”
-</div>
-
-<div class="fragmento">
-ego qui servivi… dextra eius fui… et tamen vidi finem in principio…<br>
-(eu que servi… fui sua mão direita… e ainda assim vi o fim no começo…)
-<div class="fragmento"></div>
-…quattuor reliquiae non separandae… cum iunguntur… nascitur [GEN—]…
-<div class="fragmento"></div>
-…non elementum… sed initium absolutum…
-<div class="fragmento"></div>
-…ritus ille non vocatur ritus… sed transitus… reversio omnium…
-<div class="fragmento"></div>
-…ut deleatur quod factum est… ut mundus redeat ante peccatum…
-<div class="fragmento"></div>
-…sed pretium… semper pretium… #$%#$##$* … electi manent…
-</div>
-
-</div>
-
-</li>
-
-<!-- ☠️ MORTE -->
-<li class="registro">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-<span class="simbolo morte">死</span>
- Relíquia de Morte — <span class="status-preto">⚫ DESCONHECIDO</span>
-</div>
-
-<div class="registro-conteudo">
-<div class="reliquia-topo">
-<img src="reliquia_morte.png" class="foto-reliquia">
-</div>
-
-<p><strong>Local:</strong> Não identificado</p>
-
-<p class="alerta">Observações:</p>
-<p>
-Silêncio absoluto nos registros — considerado anômalo.
-</p>
-
-<p>Possibilidades levantadas:</p>
-<P>
-Selamento fora do plano físico<br>
-Inatividade total<br>
-Influência ativa sem manifestação detectável
-</P>
-<P>Fragmento isolado (mesma caligrafia dos tomos):</P>
-
-<div class="fragmento">
-“mors non destruit… custodit limen…”<br>
-(a morte não destrói… ela guarda o limiar…)
-<div class="fragmento"></div>
-“…in ventre rubro… claudenda est…”
-</div>
-
-</div>
-
-</li>
-
-</ul>
-
-</div>
-
-<div class="bloco analise-operacional">
-
-<h2 class="titulo">⚠️ ANÁLISE GERAL</h2>
-
-<p>
-Das quatro relíquias, apenas uma possui confirmação direta de atividade.
-</p>
-
-<p>
-Os demais registros permanecem fora de alcance… ou compreensão.
-</p>
-
-<P>
-A tradução dos tomos antigos continua em andamento.<br>
-O processo tem se mostrado lento, inconsistente e mentalmente desgastante para os envolvidos.<br>
-Alguns tradutores relatam lapsos de memória, sonhos recorrentes e a sensação de já terem lido trechos que ainda não foram decifrados.
-</P>
-
-<P>
-A autoria dos fragmentos mais recentes é altamente controversa.<br>
-Indícios sugerem que o autor possuía acesso direto à entidade central dos eventos — possivelmente alguém próximo o suficiente para testemunhar… e temer.
-</P>
-
-<P>Trechos tradicionais:</P>
-
-<div class="fragmento">
-…signati sunt nodi… voluntates extra linea…<br>
-(os marcados são nós… vontades fora da linha…)
-</div>
-
-<div class="fragmento">
-…ipsa nutritur per eos…<br>
-(ela se alimenta deles…)
-</div>
-
-<div class="fragmento">
-…si cadit regnum eius… omnes delendi sunt…
-</div>
-
-<div class="fragmento">
-…nisi qui tenet… in manu… et facit iterum…
-</div>
-
-<div class="fragmento">
-…unus potest manere… sed erit solus…
-</div>
-
-<p>Os fragmentos não oferecem respostas diretas.</p>
-
-<P>Ainda assim, grande parte permanece ilegível.</P>
-
-<div class="citacao">
-“ou talvez — intencionalmente apagada.”
-</div>
-
-</div>
-
+<main class="conteudo">
+<section class="bloco" aria-labelledby="t-reliquias-topo">
+  <span class="etiqueta">Arquivo restrito 遺物</span>
+  <h2 class="titulo" id="t-reliquias-topo">Status de busca das relíquias</h2>
+  <p class="descricao">Objetos anômalos catalogados.</p>
 </section>
 
-<script>
+<section class="bloco" aria-labelledby="t-reliquias">
+  <h2 class="titulo" id="t-reliquias">Relíquias</h2>
+  <p class="descricao" style="margin-bottom:16px">Arquivo restrito — monitoramento de artefatos.</p>
 
-window.addEventListener("DOMContentLoaded", function(){
+  <ul class="lista-registros" id="listaReliquias">
 
-    const logo = document.querySelector(".logo-canto");
+    <!-- SANGUE -->
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="simbolo sangue" lang="ja" aria-hidden="true">血</span>
+        <span class="nome">Coroa de Espinhos</span>
+        <span class="selo selo-vermelho">Localizada</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo dossie">
+        <img src="img/reliquias/sangue.png" class="foto-reliquia" alt="Coroa de Espinhos" width="180" height="180" loading="lazy">
+        <div>
+          <dl class="ficha">
+            <dt>Tipo</dt><dd>Relíquia de Sangue</dd>
+            <dt>Local</dt><dd>Santa Rovina</dd>
+            <dt>Portador</dt><dd>Carole Suzuki</dd>
+          </dl>
+          <p class="alerta">Observações</p>
+          <p>Artefato ativo. Alto nível de corrupção registrado.<br>
+          A portadora demonstra sinais avançados de simbiose.</p>
+        </div>
+      </div></div></div>
+    </li>
 
-    if(!logo) return; // segurança
+    <!-- ENERGIA -->
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="simbolo energia" lang="ja" aria-hidden="true">電</span>
+        <span class="nome">Relíquia de Energia</span>
+        <span class="selo selo-preto">Desconhecido</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo dossie">
+        <img src="img/reliquias/energia.png" class="foto-reliquia" alt="Relíquia de Energia" width="180" height="180" loading="lazy">
+        <div>
+          <dl class="ficha">
+            <dt>Local</dt><dd>Não identificado</dd>
+            <dt>Portador</dt><dd>Desconhecido</dd>
+          </dl>
+          <p class="alerta">Observações</p>
+          <p>Nenhum rastro recente. Possível ocultação ativa.</p>
+        </div>
+      </div></div></div>
+    </li>
 
-    window.addEventListener("scroll", function(){
+    <!-- CONHECIMENTO -->
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="simbolo conhecimento" lang="ja" aria-hidden="true">知</span>
+        <span class="nome">Relíquia de Conhecimento</span>
+        <span class="selo selo-amarelo">Último registro</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo dossie">
+        <img src="img/reliquias/conhecimento.png" class="foto-reliquia" alt="Relíquia de Conhecimento" width="180" height="180" loading="lazy">
+        <div>
+          <dl class="ficha">
+            <dt>Local</dt><dd>Tenebris</dd>
+            <dt>Portador</dt><dd>Desconhecido</dd>
+          </dl>
+          <p class="alerta">Capacidade</p>
+          <p>Restaurar aquilo que foi perdido — uma única vez.</p>
+          <p class="citacao">“algo é trazido de volta… mas não necessariamente sozinho”</p>
 
-        if(window.scrollY > 50){
-            logo.classList.add("logo-sumir");
-        } else {
-            logo.classList.remove("logo-sumir");
-        }
+          <p class="fragmento" lang="la">ego qui servivi… dextra eius fui… et tamen vidi finem in principio…
+            <span lang="pt-BR">(eu que servi… fui sua mão direita… e ainda assim vi o fim no começo…)</span></p>
+          <p class="fragmento" lang="la">…quattuor reliquiae non separandae… cum iunguntur… nascitur [GEN—]…</p>
+          <p class="fragmento" lang="la">…non elementum… sed initium absolutum…</p>
+          <p class="fragmento" lang="la">…ritus ille non vocatur ritus… sed transitus… reversio omnium…</p>
+          <p class="fragmento" lang="la">…ut deleatur quod factum est… ut mundus redeat ante peccatum…</p>
+          <p class="fragmento" lang="la">…sed pretium… semper pretium… #$%#$##$* … electi manent…</p>
+        </div>
+      </div></div></div>
+    </li>
 
-    });
+    <!-- MORTE -->
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="simbolo morte" lang="ja" aria-hidden="true">死</span>
+        <span class="nome">Relíquia de Morte</span>
+        <span class="selo selo-preto">Desconhecido</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo dossie">
+        <img src="img/reliquias/morte.png" class="foto-reliquia" alt="Relíquia de Morte" width="180" height="180" loading="lazy">
+        <div>
+          <dl class="ficha">
+            <dt>Local</dt><dd>Não identificado</dd>
+          </dl>
+          <p class="alerta">Observações</p>
+          <p>Silêncio absoluto nos registros — considerado anômalo.</p>
+          <p>Possibilidades levantadas:</p>
+          <ul class="lista-simples">
+            <li>Selamento fora do plano físico</li>
+            <li>Inatividade total</li>
+            <li>Influência ativa sem manifestação detectável</li>
+          </ul>
+          <p>Fragmento isolado (mesma caligrafia dos tomos):</p>
+          <p class="fragmento" lang="la">“mors non destruit… custodit limen…”
+            <span lang="pt-BR">(a morte não destrói… ela guarda o limiar…)</span></p>
+          <p class="fragmento" lang="la">“…in ventre rubro… claudenda est…”</p>
+        </div>
+      </div></div></div>
+    </li>
 
-});
+  </ul>
+</section>
 
-</script>
+<section class="bloco" aria-labelledby="t-analise">
+  <h2 class="titulo" id="t-analise">⚠ Análise geral</h2>
 
-<script>
-function toggleRegistro(elemento){
+  <p>Das quatro relíquias, apenas uma possui confirmação direta de atividade.</p>
+  <p>Os demais registros permanecem fora de alcance… ou compreensão.</p>
 
-    let conteudo = elemento.nextElementSibling;
+  <p>A tradução dos tomos antigos continua em andamento.<br>
+  O processo tem se mostrado lento, inconsistente e mentalmente desgastante para os envolvidos.<br>
+  Alguns tradutores relatam lapsos de memória, sonhos recorrentes e a sensação de já terem lido trechos que ainda não foram decifrados.</p>
 
-    if(conteudo.style.display === "block"){
-        conteudo.style.display = "none";
-    } else {
-        conteudo.style.display = "block";
-    }
+  <p>A autoria dos fragmentos mais recentes é altamente controversa.<br>
+  Indícios sugerem que o autor possuía acesso direto à entidade central dos eventos — possivelmente alguém próximo o suficiente para testemunhar… e temer.</p>
 
-}
-</script>
+  <p>Trechos tradicionais:</p>
 
+  <p class="fragmento" lang="la">…signati sunt nodi… voluntates extra linea…
+    <span lang="pt-BR">(os marcados são nós… vontades fora da linha…)</span></p>
+  <p class="fragmento" lang="la">…ipsa nutritur per eos…
+    <span lang="pt-BR">(ela se alimenta deles…)</span></p>
+  <p class="fragmento" lang="la">…si cadit regnum eius… omnes delendi sunt…</p>
+  <p class="fragmento" lang="la">…nisi qui tenet… in manu… et facit iterum…</p>
+  <p class="fragmento" lang="la">…unus potest manere… sed erit solus…</p>
+
+  <p style="margin-top:16px">Os fragmentos não oferecem respostas diretas.</p>
+  <p>Ainda assim, grande parte permanece ilegível.</p>
+
+  <p class="citacao">“ou talvez — intencionalmente apagada.”</p>
+</section>
+</main>
+
+</div>
+
+<script src="js/app.js"></script>
 </body>
 </html>

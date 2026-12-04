@@ -1,495 +1,253 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Casos Paranormais</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="robots" content="noindex">
+<title>Casos · Makiyama Corporation</title>
+<link rel="icon" href="img/logo-canto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>
+// bloqueio de acesso: sem login, volta para a tela de entrada
+try { if (localStorage.getItem("logado") !== "sim") window.location.replace("login.html"); } catch (e) {}
+</script>
 </head>
 
-<body class="fundo-sistema">
+<body>
 
-<script>
-if(localStorage.getItem("logado") !== "sim"){
-    window.location.href = "login.html";
-}
-</script>
-
-
-<header>
-    <img src="Logoreal.png" class="logo-canto">
-<h1>CASOS PARANORMAIS</h1>
-<p>Casos carregados...</p>
+<header class="topo">
+  <img src="img/logo-canto.png" class="logo-canto" alt="Makiyama Corporation" width="120" height="120">
+  <div class="topo-titulo">
+    <h1>Casos paranormais</h1>
+    <p class="status-sistema">Casos carregados...</p>
+  </div>
+  <button class="btn btn-pequeno btn-sair" id="sair" type="button" aria-label="Sair do sistema">
+    <span aria-hidden="true">⏻</span><span class="texto-btn">Sair</span>
+  </button>
 </header>
 
-<div class="container"> <!-- 🔥 ADICIONADO -->
+<div class="container">
 
-<nav>
-<a href="index.html">中央Início</a>
-<a href="casos.html" class="ativo">案件Casos</a>
-<a href="registros.html">資料Registros</a>
-<a href="agentes.html">職員Agentes</a>
-<a href="reliquias.html">遺物Relíquias</a>
+<nav class="menu" aria-label="Menu principal">
+  <a href="index.html"><span class="kanji" lang="ja">中央</span><span class="rotulo">Início</span></a>
+  <a href="casos.html" aria-current="page"><span class="kanji" lang="ja">案件</span><span class="rotulo">Casos</span></a>
+  <a href="registros.html"><span class="kanji" lang="ja">資料</span><span class="rotulo">Registros</span></a>
+  <a href="agentes.html"><span class="kanji" lang="ja">職員</span><span class="rotulo">Agentes</span></a>
+  <a href="reliquias.html"><span class="kanji" lang="ja">遺物</span><span class="rotulo">Relíquias</span></a>
 </nav>
 
-
-<section class="layout-casos">
-
-<div class="bloco">
-
-<h2 class="titulo">Casos</h2>
-
-<p>Lista de casos classificados.</p>
-
-</div>
-
-<div class="bloco">
-
-<h2 class="titulo">Casos Paranormais</h2>
-
-<!-- CRIAR CASO -->
-<div class="area-tarefa">
-
-<input
-id="tituloCaso"
-placeholder="Nome do caso"
->
-
-<input
-id="nivelCaso"
-placeholder="Nível de prioridade (Baixo, Médio, Alto...)"
->
-
-<textarea
-id="descricaoCaso"
-placeholder="Descrição do caso..."
-></textarea>
-
-<button onclick="adicionarCaso()">
-Adicionar Caso
-</button>
-
-</div>
-
-<!-- LISTA -->
-<ul id="listaCasos">
-
-<!-- 🔒 CASO FIXO 1 -->
-<li class="registro fixa">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-CASO #05 — ATIVO HANA
-</div>
-
-<div class="registro-conteudo">
-
-<p><strong>Status:</strong> Restrito</p>
-<p><strong>Prioridade:</strong> Crítica</p>
-<p><strong>Vinculação:</strong> AGT-047 (Dr. Shunya Hinode)</p>
-
-<p class="alerta">Descrição:</p>
-<p>
-Nome: Hana Hinode<br>
-<br>
-
-Classificação: Dependente direta<br>
-<br>
-
-Status: RELOCADA<br>
-<br>
-<br>
-
-
-Dependente do operador removida de ambiente civil.<br>
-Transferência realizada sem registro público.<br>
-<br>
-
-
-Queda de produtividade detectada.<br>
-Instabilidade emocional crescente.<br>
-<br>
-
-
-Protocolo de continuidade operacional aplicado.<br>
-<br>
-<br>
-
-
-Remoção do vínculo do ambiente original<br>
-<br>
-
-Reposicionamento em unidade segura<br>
-<br>
-
-Monitoramento indireto do operador<br>
-<br>
-<br>
-
-
-Operador não deve ter confirmação do ocorrido.<br>
-<br>
-
-
-Destino confirmado:<br>
-KOKAN SO — SETOR TCLN<br>
-<br>
-<br>
-
-
-Objeto vinculado: Mochila rosa<br>
-<br>
-
-Status: Transferido junto ao ativo<br>
-<br>
-<br>
-
-
-Dispositivo interno identificado.<br>
-Origem: Remetente arquivado<br>
-<br>
-<br>
-
-
-Estrutura não catalogada<br>
-<br>
-
-Dados organizados em padrão não convencional<br>
-<br>
-
-Resposta ativa a tentativas de leitura<br>
-<br>
-<br>
-
-
-Conteúdo apresenta comportamento de preservação.<br>
-<br>
-
-
-Ativo não é prioridade.<br>
-Conteúdo é.<br>
-<br>
-
-
-Vínculo emocional do operador mantido para estabilidade.<br>
-<br>
-
-
-Recuperação do conteúdo tem prioridade superior à integridade do ativo.<br>
-<br>
-
-
-AGT-047 iniciou comportamento fora do padrão.<br>
-Busca por dependente detectada.<br>
-Memória parcialmente suprimida.<br>
-<br>
-
-
-Resíduos emocionais persistem.<br>
-<br>
-
-
-O ativo foi removido.<br>
-O conteúdo permanece. 
-
-</p>
-
-<p class="alerta">Diretriz:</p>
-<p>
-Monitoramento constante. Intervenção apenas com autorização nível 3.
-</p>
-
-</div>
-
-</li>
-
-<!-- 🔒 CASO FIXO 2 -->
-<li class="registro fixa">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-CASO #01 — CLIENTE RESIDUAL
-</div>
-
-<div class="registro-conteudo">
-
-<p><strong>Status:</strong> Ativo</p>
-<p><strong>Prioridade:</strong> Média</p>
-<p><strong>Origem:</strong> Denúncia externa</p>
-
-<p class="alerta">Descrição:</p>
-<p>
-Indivíduo vendeu pacote completo de dados pessoais.<br>
-Pagamento confirmado.<br>
-Solicitação de exclusão total registrada.<br>
-<br>
-Anomalia:<br>
-<br>
-Sistema continua gerando previsões comportamentais.<br>
-Eventos registrados antes da execução real.<br>
-Dispositivos respondem a comandos não emitidos.<br>
-<br>
-Observação:<br>
-<br>
-Perfil não foi descartado.<br>
-Execução mantida em paralelo.<br>
-<br>
-Encaminhamento:<br>
-<br>
-Backup enviado para camadas médias.
-</p>
-
-<li class="registro fixa">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-CASO #02 — IDENTIDADE DESCARTADA
-</div>
-
-<div class="registro-conteudo">
-
-<p><strong>Status:</strong> Arquivado</p>
-<p><strong>Prioridade:</strong> Alta</p>
-<p><strong>Origem:</strong> Inconsistência sistêmica</p>
-
-<p class="alerta">Descrição:</p>
-
-<P>
-Múltiplos indivíduos removidos de registros oficiais.<br>
-Memórias físicas persistem (familiares, imagens, objetos).<br>
-Dados institucionais inexistentes.<br>
-<br>
-Anomalia:<br>
-<br>
-Perfis localizados em banco interno da Kokan.<br>
-Marcados como:<br>
-<br>
-DESCARTADO<br>
-<br>
-Observação:<br>
-<br>
-Remoção não é física.<br>
-Remoção é estrutural.<br>
-<br>
-Encaminhamento:v
-Múltiplos indivíduos removidos de registros oficiais.<br>
-Memórias físicas persistem (familiares, imagens, objetos).<br>
-Dados institucionais inexistentes.<br>
-<br>
-Anomalia:<br>
-<br>
-Perfis localizados em banco interno da Kokan.<br>
-Marcados como:<br>
-<br>
-DESCARTADO<br>
-<br>
-Observação:<br>
-<br>
-Remoção não é física.<br>
-Remoção é estrutural.<br>
-<br>
-Encaminhamento:<br>
-<br>
-Dados redirecionados para observação ativa.<br>
-</P>
-
-
-
-<li class="registro fixa">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-CASO #03 — LOTE 784-A
-</div>
-
-<div class="registro-conteudo">
-
-<p><strong>Status:</strong> Monitoramento</p>
-<p><strong>Prioridade:</strong> Crítica</p>
-<p><strong>Origem:</strong> Sistema interno</p>
-
-<p class="alerta">Descrição:</p>
-
-<p>
-Dados deletados reaparecendo após exclusão padrão.<br>
-Integridade superior ao original.<br>
-Metadados reestruturados automaticamente.<br>
-<br>
-Anomalia:<br>
-<br>
-Escrita sem input humano.<br>
-Logs duplicados sem origem.<br>
-Persistência após múltiplas tentativas de limpeza.<br>
-<br>
-Protocolo:<br>
-<br>
-Não interagir manualmente por mais de 3 minutos.<br>
-<br>
-Observação:<br>
-<br>
-Dados não estão retornando.<br>
-Estão sendo reescritos.
-</p>
-
-</div>
-
-</li>
-
-</ul>
-
-</div>
-
+<main class="conteudo">
+<section class="bloco" aria-labelledby="t-casos">
+  <span class="etiqueta">Arquivo 案件</span>
+  <h2 class="titulo" id="t-casos">Casos</h2>
+  <p class="descricao">Lista de casos classificados.</p>
 </section>
 
-<script>
+<section class="bloco" aria-labelledby="t-paranormais">
+  <h2 class="titulo" id="t-paranormais">Casos Paranormais</h2>
 
-/* ADICIONAR CASO */
-function adicionarCaso(){
+  <!-- CRIAR CASO -->
+  <form class="formulario" id="formCaso">
+    <label class="sr-only" for="tituloCaso">Nome do caso</label>
+    <input id="tituloCaso" name="tituloCaso" placeholder="Nome do caso" autocomplete="off" required>
 
-let titulo = document.getElementById("tituloCaso").value;
-let nivel = document.getElementById("nivelCaso").value;
-let descricao = document.getElementById("descricaoCaso").value;
+    <label class="sr-only" for="nivelCaso">Nível de prioridade</label>
+    <input id="nivelCaso" name="nivelCaso" placeholder="Prioridade (Baixa, Média, Alta...)" list="niveis" autocomplete="off" required>
+    <datalist id="niveis">
+      <option value="Baixa"><option value="Média"><option value="Alta"><option value="Crítica">
+    </datalist>
 
-if(titulo === "" || nivel === "" || descricao === "") return;
+    <label class="sr-only" for="descricaoCaso">Descrição do caso</label>
+    <textarea id="descricaoCaso" name="descricaoCaso" class="campo-largo" placeholder="Descrição do caso..." required></textarea>
 
-criarCaso(titulo, nivel, descricao);
+    <button class="btn" type="submit">Adicionar caso</button>
+  </form>
 
-document.getElementById("tituloCaso").value = "";
-document.getElementById("nivelCaso").value = "";
-document.getElementById("descricaoCaso").value = "";
+  <!-- LISTA -->
+  <ul class="lista-registros" id="listaCasos">
 
-salvarCasos();
+    <!-- CASO FIXO -->
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="nome">CASO #05 — ATIVO HANA</span>
+        <span class="selo selo-vermelho">Crítica</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo">
 
-}
+        <dl class="ficha">
+          <dt>Status</dt><dd>Restrito</dd>
+          <dt>Prioridade</dt><dd>Crítica</dd>
+          <dt>Vinculação</dt><dd>AGT-047 (Dr. Shunya Hinode)</dd>
+        </dl>
 
+        <p class="alerta">Descrição</p>
+        <p class="relato">Nome: Hana Hinode
+Classificação: Dependente direta
+Status: RELOCADA
 
-/* CRIAR CASO */
-function criarCaso(titulo, nivel, descricao){
+Dependente do operador removida de ambiente civil.
+Transferência realizada sem registro público.
 
-let li = document.createElement("li");
+Queda de produtividade detectada.
+Instabilidade emocional crescente.
 
-li.classList.add("registro"); // reutiliza estilo
+Protocolo de continuidade operacional aplicado.
 
-li.innerHTML = `
-<div class="registro-titulo" onclick="toggleCaso(this)">
-${titulo} - <span style="color:#8b0000;">${nivel}</span>
+Remoção do vínculo do ambiente original
+Reposicionamento em unidade segura
+Monitoramento indireto do operador
+
+Operador não deve ter confirmação do ocorrido.
+
+Destino confirmado:
+KOKAN SO — SETOR TCLN
+
+Objeto vinculado: Mochila rosa
+Status: Transferido junto ao ativo
+
+Dispositivo interno identificado.
+Origem: Remetente arquivado
+
+Estrutura não catalogada
+Dados organizados em padrão não convencional
+Resposta ativa a tentativas de leitura
+
+Conteúdo apresenta comportamento de preservação.
+
+Ativo não é prioridade.
+Conteúdo é.
+
+Vínculo emocional do operador mantido para estabilidade.
+
+Recuperação do conteúdo tem prioridade superior à integridade do ativo.
+
+AGT-047 iniciou comportamento fora do padrão.
+Busca por dependente detectada.
+Memória parcialmente suprimida.
+
+Resíduos emocionais persistem.
+
+O ativo foi removido.
+O conteúdo permanece.</p>
+
+        <p class="alerta">Diretriz</p>
+        <p>Monitoramento constante. Intervenção apenas com autorização nível 3.</p>
+
+      </div></div></div>
+    </li>
+
+    <!-- CASO FIXO -->
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="nome">CASO #01 — CLIENTE RESIDUAL</span>
+        <span class="selo selo-amarelo">Média</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo">
+
+        <dl class="ficha">
+          <dt>Status</dt><dd>Ativo</dd>
+          <dt>Prioridade</dt><dd>Média</dd>
+          <dt>Origem</dt><dd>Denúncia externa</dd>
+        </dl>
+
+        <p class="alerta">Descrição</p>
+        <p class="relato">Indivíduo vendeu pacote completo de dados pessoais.
+Pagamento confirmado.
+Solicitação de exclusão total registrada.
+
+Anomalia:
+Sistema continua gerando previsões comportamentais.
+Eventos registrados antes da execução real.
+Dispositivos respondem a comandos não emitidos.
+
+Observação:
+Perfil não foi descartado.
+Execução mantida em paralelo.
+
+Encaminhamento:
+Backup enviado para camadas médias.</p>
+
+      </div></div></div>
+    </li>
+
+    <!-- CASO FIXO -->
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="nome">CASO #02 — IDENTIDADE DESCARTADA</span>
+        <span class="selo selo-vermelho">Alta</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo">
+
+        <dl class="ficha">
+          <dt>Status</dt><dd>Arquivado</dd>
+          <dt>Prioridade</dt><dd>Alta</dd>
+          <dt>Origem</dt><dd>Inconsistência sistêmica</dd>
+        </dl>
+
+        <p class="alerta">Descrição</p>
+        <p class="relato">Múltiplos indivíduos removidos de registros oficiais.
+Memórias físicas persistem (familiares, imagens, objetos).
+Dados institucionais inexistentes.
+
+Anomalia:
+Perfis localizados em banco interno da Kokan.
+Marcados como:
+DESCARTADO
+
+Observação:
+Remoção não é física.
+Remoção é estrutural.
+
+Encaminhamento:
+Dados redirecionados para observação ativa.</p>
+
+      </div></div></div>
+    </li>
+
+    <!-- CASO FIXO -->
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="nome">CASO #03 — LOTE 784-A</span>
+        <span class="selo selo-vermelho">Crítica</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo">
+
+        <dl class="ficha">
+          <dt>Status</dt><dd>Monitoramento</dd>
+          <dt>Prioridade</dt><dd>Crítica</dd>
+          <dt>Origem</dt><dd>Sistema interno</dd>
+        </dl>
+
+        <p class="alerta">Descrição</p>
+        <p class="relato">Dados deletados reaparecendo após exclusão padrão.
+Integridade superior ao original.
+Metadados reestruturados automaticamente.
+
+Anomalia:
+Escrita sem input humano.
+Logs duplicados sem origem.
+Persistência após múltiplas tentativas de limpeza.
+
+Protocolo:
+Não interagir manualmente por mais de 3 minutos.
+
+Observação:
+Dados não estão retornando.
+Estão sendo reescritos.</p>
+
+      </div></div></div>
+    </li>
+
+  </ul>
+</section>
+</main>
+
 </div>
 
-<div class="registro-conteudo">
-
-<textarea class="texto-tarefa" oninput="salvarCasos()">${descricao}</textarea>
-
-<button onclick="removerCaso(this)">Excluir</button>
-
-</div>
-`;
-
-document.getElementById("listaCasos").appendChild(li);
-
-}
-
-
-/* ABRIR / FECHAR */
-function toggleCaso(elemento){
-
-let conteudo = elemento.nextElementSibling;
-
-conteudo.style.display =
-conteudo.style.display === "block" ? "none" : "block";
-
-}
-
-
-/* REMOVER */
-function removerCaso(botao){
-
-botao.closest("li").remove();
-
-salvarCasos();
-
-}
-
-
-/* SALVAR */
-function salvarCasos(){
-
-let casos = [];
-
-document.querySelectorAll("#listaCasos .registro").forEach(function(c){
-
-if(element.closest(".fixa")) return;
-
-
-let titulo = c.querySelector(".registro-titulo").innerText;
-let descricao = c.querySelector(".texto-tarefa").value;
-
-casos.push({
-titulo: titulo,
-descricao: descricao
-});
-
-});
-
-localStorage.setItem("casos", JSON.stringify(casos));
-
-}
-
-
-/* CARREGAR */
-function carregarCasos(){
-
-let casos = JSON.parse(localStorage.getItem("casos"));
-
-if(!casos) return;
-
-casos.forEach(function(c){
-
-// separa título e nível
-let partes = c.titulo.split(" - ");
-let titulo = partes[0];
-let nivel = partes[1] || "Desconhecido";
-
-criarCaso(titulo, nivel, c.descricao);
-
-});
-
-}
-
-
-/* EXECUTA AO ABRIR */
-window.onload = function(){
-carregarCasos();
-};
-
-</script>
-
-<script>
-
-window.addEventListener("DOMContentLoaded", function(){
-
-    const logo = document.querySelector(".logo-canto");
-
-    if(!logo) return; // segurança
-
-    window.addEventListener("scroll", function(){
-
-        if(window.scrollY > 50){
-            logo.classList.add("logo-sumir");
-        } else {
-            logo.classList.remove("logo-sumir");
-        }
-
-    });
-
-});
-
-</script>
-
-<script>
-function toggleRegistro(elemento){
-
-let conteudo = elemento.nextElementSibling;
-
-conteudo.style.display =
-conteudo.style.display === "block" ? "none" : "block";
-
-}
-</script>
-
+<script src="js/app.js"></script>
 </body>
 </html>

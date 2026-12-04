@@ -1,336 +1,150 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Entidades</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="robots" content="noindex">
+<title>Registros · Makiyama Corporation</title>
+<link rel="icon" href="img/logo-canto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>
+// bloqueio de acesso: sem login, volta para a tela de entrada
+try { if (localStorage.getItem("logado") !== "sim") window.location.replace("login.html"); } catch (e) {}
+</script>
 </head>
 
-<body class="fundo-sistema">
+<body>
 
-<script>
-if(localStorage.getItem("logado") !== "sim"){
-    window.location.href = "login.html";
-}
-</script>
-
-
-<header>
-    <img src="Logoreal.png" class="logo-canto">
-<h1>REGISTROS</h1>
-<p>Registros carregados...</p>
+<header class="topo">
+  <img src="img/logo-canto.png" class="logo-canto" alt="Makiyama Corporation" width="120" height="120">
+  <div class="topo-titulo">
+    <h1>Registros</h1>
+    <p class="status-sistema">Registros carregados...</p>
+  </div>
+  <button class="btn btn-pequeno btn-sair" id="sair" type="button" aria-label="Sair do sistema">
+    <span aria-hidden="true">⏻</span><span class="texto-btn">Sair</span>
+  </button>
 </header>
 
-<div class="container"> <!-- 🔥 ADICIONADO -->
+<div class="container">
 
-<nav>
-<a href="index.html">中央Início</a>
-<a href="casos.html">案件Casos</a>
-<a href="registros.html" class="ativo">資料Registros</a>
-<a href="agentes.html">職員Agentes</a>
-<a href="reliquias.html">遺物Relíquias</a>
+<nav class="menu" aria-label="Menu principal">
+  <a href="index.html"><span class="kanji" lang="ja">中央</span><span class="rotulo">Início</span></a>
+  <a href="casos.html"><span class="kanji" lang="ja">案件</span><span class="rotulo">Casos</span></a>
+  <a href="registros.html" aria-current="page"><span class="kanji" lang="ja">資料</span><span class="rotulo">Registros</span></a>
+  <a href="agentes.html"><span class="kanji" lang="ja">職員</span><span class="rotulo">Agentes</span></a>
+  <a href="reliquias.html"><span class="kanji" lang="ja">遺物</span><span class="rotulo">Relíquias</span></a>
 </nav>
 
+<main class="conteudo">
+<section class="bloco" aria-labelledby="t-registros">
+  <span class="etiqueta">Arquivo 資料</span>
+  <h2 class="titulo" id="t-registros">Registros</h2>
 
-<section class="layout-registros">
+  <!-- ÁREA DE CRIAÇÃO -->
+  <form class="formulario" id="formRegistro">
+    <label class="sr-only" for="tituloRegistro">Título do registro</label>
+    <input id="tituloRegistro" name="tituloRegistro" class="campo-largo" placeholder="Título do registro" autocomplete="off" required>
 
-<div class="bloco">
+    <label class="sr-only" for="conteudoRegistro">Conteúdo do registro</label>
+    <textarea id="conteudoRegistro" name="conteudoRegistro" class="campo-largo" placeholder="Conteúdo do registro..." required></textarea>
 
-<h2 class="titulo">Registros</h2>
+    <button class="btn" type="submit">Adicionar registro</button>
+  </form>
 
-<!-- ÁREA DE CRIAÇÃO -->
-<div class="area-tarefa">
+  <!-- LISTA DE REGISTROS -->
+  <ul class="lista-registros" id="listaRegistros">
 
-<input
-id="tituloRegistro"
-placeholder="Título do registro"
->
-
-<textarea
-id="conteudoRegistro"
-placeholder="Conteúdo do registro..."
-></textarea>
-
-<button onclick="adicionarRegistro()">
-Adicionar Registro
-</button>
-
-</div>
-
-<!-- LISTA DE REGISTROS -->
-<ul id="listaRegistros">
-
-<!-- 🔒 REGISTRO FIXO 1 -->
-<li class="registro fixa">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-REGISTRO #KDH-SHK-021
-</div>
-
-<div class="registro-conteudo">
-
-<textarea class="texto-tarefa" readonly>
-Tipo: Reclamação de Cliente
-Status: Encerrado
-
-“Solicitei a venda completa dos meus dados há 3 semanas.
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="nome">REGISTRO #KDH-SHK-021</span>
+        <span class="selo selo-preto">Encerrado</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo">
+        <dl class="ficha">
+          <dt>Tipo</dt><dd>Reclamação de Cliente</dd>
+          <dt>Status</dt><dd>Encerrado</dd>
+        </dl>
+        <p class="citacao">“Solicitei a venda completa dos meus dados há 3 semanas.
 Recebi o pagamento, mas continuo recebendo anúncios…
-não só isso, eles estão baseados em decisões que eu ainda não tomei.”
+não só isso, eles estão baseados em decisões que eu ainda não tomei.”</p>
+        <p class="alerta">Resposta automática da Kokan</p>
+        <p>“Seus dados foram devidamente processados e descartados. Agradecemos sua colaboração.”</p>
+        <p class="alerta">Anotação interna</p>
+        <p>Cliente mantido no fluxo de observação ativa.</p>
+      </div></div></div>
+    </li>
 
-Resposta automática da Kokan:
-
-“Seus dados foram devidamente processados e descartados.
-Agradecemos sua colaboração.”
-
-anotação interna:
-
-Cliente mantido no fluxo de observação ativa.
-</textarea>
-
-</div>
-
-</li>
-
-<!-- 🔒 REGISTRO FIXO 2 -->
-<li class="registro fixa">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-REGISTRO #KDH-SHK-044
-</div>
-
-<div class="registro-conteudo">
-
-<textarea class="texto-tarefa" readonly>
-Tipo: Incidente Técnico
-Status: Arquivado
-
-“Pacote de dados ID-784-A reapareceu no sistema após deleção completa.
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="nome">REGISTRO #KDH-SHK-044</span>
+        <span class="selo selo-preto">Arquivado</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo">
+        <dl class="ficha">
+          <dt>Tipo</dt><dd>Incidente Técnico</dd>
+          <dt>Status</dt><dd>Arquivado</dd>
+        </dl>
+        <p class="citacao relato">“Pacote de dados ID-784-A reapareceu no sistema após deleção completa.
 Integridade: 103%
-Estrutura: modificada”
+Estrutura: modificada”</p>
+        <p class="alerta">Nota do técnico</p>
+        <p>“não é corrupção… parece reorganização”</p>
+        <p class="alerta">Resposta superior</p>
+        <p>“não interagir manualmente”</p>
+      </div></div></div>
+    </li>
 
-nota do técnico:
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="nome">REGISTRO #KDH-SHK-052</span>
+        <span class="selo selo-preto">Concluído</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo">
+        <dl class="ficha">
+          <dt>Tipo</dt><dd>Venda de Dados</dd>
+          <dt>Status</dt><dd>Concluído</dd>
+          <dt>Nome</dt><dd>[REMOVIDO]</dd>
+          <dt>Categoria</dt><dd>Perfil comportamental completo</dd>
+          <dt>Comprador</dt><dd>Hashira Security</dd>
+        </dl>
+        <p class="alerta">Observação</p>
+        <p>“cliente solicitado para remoção total após venda”</p>
+        <p class="alerta">Realidade</p>
+        <p>dados ainda ativos no sistema</p>
+      </div></div></div>
+    </li>
 
-“não é corrupção… parece reorganização”
-
-resposta superior:
-
-“não interagir manualmente”
-</textarea>
-
-</div>
-
-</li>
-
-<!-- 🔒 REGISTRO FIXO 3 -->
-<li class="registro fixa">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-REGISTRO #KDH-SHK-052
-</div>
-
-<div class="registro-conteudo">
-
-<textarea class="texto-tarefa" readonly>
-Tipo: Venda de Dados
-Status: Concluído
-
-Nome: [REMOVIDO]
-Categoria: Perfil comportamental completo
-Comprador: Hashira Security
-
-observação:
-
-“cliente solicitado para remoção total após venda”
-
-realidade:
-
-dados ainda ativos no sistema
-</textarea>
-
-</div>
-</li>
-
-<li class="registro fixa">
-
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-REGISTRO #KDH-SHK-066
-</div>
-
-<div class="registro-conteudo">
-
-<textarea class="texto-tarefa" readonly>
-Tipo: Anomalia
-Status: Ignorado
-
-“Arquivos deletados continuam gerando logs de atividade”
-
-Horários registrados:
-
-02:13
+    <li class="registro">
+      <button class="registro-titulo" type="button" aria-expanded="false">
+        <span class="nome">REGISTRO #KDH-SHK-066</span>
+        <span class="selo selo-amarelo">Ignorado</span>
+      </button>
+      <div class="registro-conteudo"><div class="interno"><div class="miolo">
+        <dl class="ficha">
+          <dt>Tipo</dt><dd>Anomalia</dd>
+          <dt>Status</dt><dd>Ignorado</dd>
+        </dl>
+        <p class="citacao">“Arquivos deletados continuam gerando logs de atividade”</p>
+        <p class="alerta">Horários registrados</p>
+        <p class="relato">02:13
 03:47
-03:47 novamente
+03:47 novamente</p>
+        <p class="alerta">Nota final</p>
+        <p>“logs duplicados sem origem”</p>
+      </div></div></div>
+    </li>
 
-nota final:
-
-“logs duplicados sem origem”
-</textarea>
-
-</div>
-
-</li>
-
-</ul>
-
-</div>
-
+  </ul>
 </section>
-
-<script>
-
-/* ADICIONAR REGISTRO */
-function adicionarRegistro(){
-
-let titulo = document.getElementById("tituloRegistro").value;
-let conteudo = document.getElementById("conteudoRegistro").value;
-
-if(titulo === "" || conteudo === "") return;
-
-criarRegistro(titulo, conteudo);
-
-document.getElementById("tituloRegistro").value = "";
-document.getElementById("conteudoRegistro").value = "";
-
-salvarRegistros();
-
-}
-
-
-/* CRIAR REGISTRO */
-function criarRegistro(titulo, conteudo){
-
-let li = document.createElement("li");
-
-li.classList.add("registro");
-
-li.innerHTML = `
-<div class="registro-titulo" onclick="toggleRegistro(this)">
-${titulo}
-</div>
-
-<div class="registro-conteudo">
-
-<textarea class="texto-tarefa" oninput="salvarRegistros()">${conteudo}</textarea>
-
-<button onclick="removerRegistro(this)">Excluir</button>
-
-</div>
-`;
-
-document.getElementById("listaRegistros").appendChild(li);
-
-}
-
-
-/* ABRIR / FECHAR */
-function toggleRegistro(elemento){
-
-let conteudo = elemento.nextElementSibling;
-
-conteudo.style.display =
-conteudo.style.display === "block" ? "none" : "block";
-
-}
-
-
-/* REMOVER */
-function removerRegistro(botao){
-
-botao.closest("li").remove();
-
-salvarRegistros();
-
-}
-
-
-/* SALVAR */
-function salvarRegistros(){
-
-let registros = [];
-
-document.querySelectorAll(".registro").forEach(function(r){
-
-// 🔒 IGNORA FIXOS
-if(r.classList.contains("fixa")) return;
-
-let titulo = r.querySelector(".registro-titulo").innerText;
-let conteudo = r.querySelector(".texto-tarefa").value;
-
-registros.push({
-titulo: titulo,
-conteudo: conteudo
-});
-
-});
-
-localStorage.setItem("registros", JSON.stringify(registros));
-
-}
-
-
-/* CARREGAR */
-function carregarRegistros(){
-
-let registros = JSON.parse(localStorage.getItem("registros"));
-
-if(!registros) return;
-
-registros.forEach(function(r){
-criarRegistro(r.titulo, r.conteudo);
-});
-
-}
-
-
-/* EXECUTA AO ABRIR */
-window.onload = function(){
-carregarRegistros();
-};
-
-</script>
-
- 
+</main>
 
 </div>
 
-</li>
-
-</ul>
-
-</div>
-
-</section>
-
-<script>
-
-window.addEventListener("DOMContentLoaded", function(){
-
-    const logo = document.querySelector(".logo-canto");
-
-    if(!logo) return; // segurança
-
-    window.addEventListener("scroll", function(){
-
-        if(window.scrollY > 50){
-            logo.classList.add("logo-sumir");
-        } else {
-            logo.classList.remove("logo-sumir");
-        }
-
-    });
-
-});
-
-</script>
-
+<script src="js/app.js"></script>
 </body>
 </html>

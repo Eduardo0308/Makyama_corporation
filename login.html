@@ -1,161 +1,84 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Acesso Restrito</title>
-
-<link rel="stylesheet" href="style.css">
-
-<style>
-
-.login-box{
-width:320px;
-margin:120px auto;
-padding:30px;
-text-align:center;
-}
-
-input{
-width:90%;
-padding:10px;
-margin:10px 0;
-background-color:black;
-border:1px solid rgb(128, 0, 0);
-color:rgb(128, 0, 11);
-outline:none;
-}
-
-button{
-padding:10px 20px;
-background-color:black;
-border:1px solid rgb(128, 0, 0);
-color:rgb(128, 0, 0);
-cursor:pointer;
-}
-
-button:hover{
-background-color:#ff3b3b;
-color:black;
-}
-
-.erro{
-color:#ff3b3b;
-margin-top:10px;
-display:none;
-font-weight:bold;
-}
-
-.usuario{
-display:none;
-margin-top:20px;
-}
-
-.foto{
-width:80px;
-height:80px;
-border-radius:50%;
-border:2px solid rgb(128, 0, 0);
-margin:auto;
-margin-bottom:10px;
-background-color:#222;
-}
-
-</style>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="robots" content="noindex">
+<title>Acesso Restrito · Makiyama Corporation</title>
+<link rel="icon" href="img/logo-canto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="pagina-login">
 
+<main class="login-box" id="caixa">
 
-<div class="login-box">
+  <img src="img/logo-login.png" class="logo" alt="Makiyama Corporation" width="280" height="280">
 
-<img src="logo.png" class="logo">
+  <p class="aviso">Acesso restrito</p>
 
-<p>Acesso restrito</p>
+  <form id="formLogin" novalidate>
+    <label class="sr-only" for="email">E-mail</label>
+    <input type="email" id="email" placeholder="E-mail" autocomplete="username" required>
 
-<input 
-type="email" 
-id="email" 
-placeholder="E-mail"
->
+    <label class="sr-only" for="senha">Senha</label>
+    <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
 
-<input 
-type="password" 
-id="senha" 
-placeholder="Senha"
->
+    <button class="btn" type="submit">ENTRAR</button>
+  </form>
 
-<button onclick="verificarLogin()">ENTRAR</button>
+  <p class="erro" id="erro" role="alert"></p>
 
-<p class="erro" id="erro">
-Email ou senha inválidos
-</p>
+  <div class="usuario" id="usuarioBox" hidden>
+    <img src="img/perfil-shunya.jpg" alt="" width="80" height="80">
+    <h3 id="nomeUsuario"></h3>
+    <p>Carregando arquivos...</p>
+  </div>
 
-<div class="usuario" id="usuarioBox">
-
-<div class="foto"></div>
-
-<h3 id="nomeUsuario"></h3>
-
-</div>
-
-</div>
+</main>
 
 <script>
-
+/*
+  Login do jogo (RPG). Não é segurança de verdade:
+  qualquer pessoa que abrir o código vê o e-mail e a senha.
+  Para algo realmente protegido, seria preciso um servidor (ex.: Flask).
+*/
 const emailCorreto = "shushudamamae67@bmail.com";
 const senhaCorreta = "HanaNaoGosta67";
-const nomeUsuario = "Dr. Shunya Hinode";
+const nomeUsuario  = "Dr. Shunya Hinode";
 
-function verificarLogin(){
+// já entrou antes? vai direto para o sistema
+try { if (localStorage.getItem("logado") === "sim") window.location.replace("index.html"); } catch (e) {}
 
-let emailDigitado =
-document.getElementById("email").value;
+const form  = document.getElementById("formLogin");
+const caixa = document.getElementById("caixa");
+const erro  = document.getElementById("erro");
 
-let senhaDigitada =
-document.getElementById("senha").value;
+form.addEventListener("submit", function(evento){
+  evento.preventDefault();
 
-if(
-emailDigitado === emailCorreto &&
-senhaDigitada === senhaCorreta
-){
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const senha = document.getElementById("senha").value;
 
-document.getElementById("erro")
-.style.display = "none";
-
-document.getElementById("usuarioBox")
-.style.display = "block";
-
-document.getElementById("nomeUsuario")
-.innerText = "Olá " + nomeUsuario;
-
-// 🔐 salva login
-localStorage.setItem("logado", "sim");
-
-setTimeout(function(){
-
-window.location.href = "index.html";
-
-},2000);
-
-}
-
-else{
-
-document.getElementById("erro")
-.style.display = "block";
-
-document.getElementById("nomeUsuario")
-.innerText = "Olá " + nomeUsuario;
-
-
-}
-
-}
-
+  if (email === emailCorreto && senha === senhaCorreta){
+    erro.textContent = "";
+    form.hidden = true;
+    document.getElementById("nomeUsuario").textContent = "Olá, " + nomeUsuario;
+    document.getElementById("usuarioBox").hidden = false;
+    try { localStorage.setItem("logado", "sim"); } catch (e) {}
+    setTimeout(function(){ window.location.href = "index.html"; }, 1800);
+  } else {
+    erro.textContent = "E-mail ou senha inválidos";
+    caixa.classList.remove("tremendo");
+    void caixa.offsetWidth;          // reinicia a animação
+    caixa.classList.add("tremendo");
+  }
+});
 </script>
 
 </body>
-
 </html>
